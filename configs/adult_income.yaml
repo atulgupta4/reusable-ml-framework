@@ -1,0 +1,54 @@
+
+project:
+  name: reusable-ml-framework
+  experiment_name: adult-income-classification
+  task: classification
+  random_state: 42
+
+dataset:
+  source: openml
+  name: adult
+  version: 2
+  target: class
+
+  numerical_features:
+    - age
+    - fnlwgt
+    - education-num
+    - capital-gain
+    - capital-loss
+    - hours-per-week
+
+  categorical_features:
+    - workclass
+    - education
+    - marital-status
+    - occupation
+    - relationship
+    - race
+    - sex
+    - native-country
+
+split:
+  strategy: stratified
+  test_size: 0.20
+  random_state: 42
+
+model:
+  name: logistic_regression
+  params:
+    max_iter: 1000
+    random_state: 42
+
+
+evaluation:
+  strategy: stratified_kfold
+  positive_label: ">50K"
+  n_splits: 5
+  scoring:
+    - accuracy
+    - precision
+    - recall
+    - f1
+    - roc_auc
+  primary_metric: f1
